@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Belge – Kebab Premium | Rouen</title>
+    <meta name="description" content="O Belge – Restaurant kebab halal premium à Rouen. Ouvert 7j/7, service de nuit jusqu'à 6h. Kebabs, Burgers, Tacos, Paninis artisanaux.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold:        #D4AF37;
+            --gold-light:  #F0CF6E;
+            --gold-dark:   #A8860A;
+            --black:       #070707;
+            --dark:        #0f0f0f;
+            --dark-2:      #161616;
+            --dark-3:      #1e1e1e;
+            --dark-4:      #282828;
+            --white:       #F5F5F0;
+            --gray:        #777777;
+            --gray-light:  #aaaaaa;
+            --purple:      #9B59B6;
+            --font-head:   'Playfair Display', serif;
+            --font-body:   'Poppins', sans-serif;
+            --tr:          all 0.3s ease;
+            --border-gold: 1px solid rgba(212,175,55,0.25);
+            --glow:        0 0 30px rgba(212,175,55,0.15);
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior:smooth; font-size:16px; }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+
+        /* ── Utilities ── */
+        .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+        .tag {
+            display: inline-block;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .h-section {
+            font-family: var(--font-head);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        .sub {
+            font-size: 1rem;
+            color: var(--gray-light);
+            max-width: 560px;
+            line-height: 1.8;
+        }
+
+        .divider {
+            width: 56px; height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin: 18px 0;
+        }
+        .divider.c { margin: 18px auto; }
+
+        .gold { color: var(--gold); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: .875rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--tr);
+            border: none;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212,175,55,.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        .btn-outline:hover {
+            background: rgba(212,175,55,.1);
+            transform: translateY(-2px);
+        }
+
+        /* ── HEADER ── */
+        .header {
+            position: fixed; top:0; left:0; right:0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--tr);
+        }
+        .header.scrolled {
+            background: rgba(7,7,7,.96);
+            backdrop-filter: blur(20px);
+            border-bottom: var(--border-gold);
+            padding: 12px 0;
+        }
+        .hinner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-wrap { line-height:1; }
+        .logo-main {
+            display: block;
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: .06em;
+        }
+        .logo-sub {
+            display: block;
+            font-size: .58rem;
+            font-weight: 600;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+        .nav { display:flex; align-items:center; gap:32px; }
+        .nav-links { display:flex; gap:28px; }
+        .nav-links a {
+            font-size: .82rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            transition: var(--tr);
+            position: relative;
+        }
+        .nav-links a::after {
+            content:'';
+            position:absolute; bottom:-4px; left:0;
+            width:0; height:1px;
+            background: var(--gold);
+            transition: var(--tr);
+        }
+        .nav-links a:hover { color:var(--gold); }
+        .nav-links a:hover::after { width:100%; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block; width:24px; height:2px;
+            background: var(--gold);
+            transition: var(--tr);
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.open span:nth-child(2) { opacity:0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        /* Mobile overlay */
+        .mob-menu {
+            display: none;
+            position: fixed; inset:0;
+            background: rgba(7,7,7,.98);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+        }
+        .mob-menu.open { display:flex; opacity:1; pointer-events:all; }
+        .mob-menu a {
+            font-family: var(--font-head);
+            font-size: 2.2rem;
+            font-weight: 700;
+            transition: var(--tr);
+        }
+        .mob-menu a:hover { color:var(--gold); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset:0;
+            background:
+                radial-gradient(ellipse at 15% 55%, rgba(212,175,55,.09) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(212,175,55,.05) 0%, transparent 50%),
+                linear-gradient(180deg, var(--black) 0%, var(--dark) 100%);
+        }
+        .hero-bg::before {
+            content:'';
+            position:absolute; inset:0;
+            background-image:
+                linear-gradient(rgba(212,175,55,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,175,55,.035) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .hero-content {
+            position: relative; z-index:2;
+            max-width: 720px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212,175,55,.1);
+            border: 1px solid rgba(212,175,55,.35);
+            border-radius: 100px;
+            padding: 6px 18px;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+        }
+        .hero-title {
+            font-family: var(--font-head);
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 22px;
+        }
+        .hero-title .hl {
+            color: var(--gold);
+            font-style: italic;
+            display: block;
+        }
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--gray-light);
+            max-width: 520px;
+            margin-bottom: 40px;
+        }
+        .hero-actions { display:flex; gap:16px; flex-wrap:wrap; }
+
+        .hero-stats {
+            display: flex;
+            gap: 44px;
+            margin-top: 64px;
+            padding-top: 36px;
+            border-top: var(--border-gold);
+            flex-wrap: wrap;
+        }
+        .stat-val {
+            display: block;
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .stat-lbl {
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        /* Night circle badge */
+        .night-circle {
+            position: absolute;
+            right: 7%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 156px; height: 156px;
+            border-radius: 50%;
+            border: 2px solid rgba(212,175,55,.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(7,7,7,.75);
+            backdrop-filter: blur(10px);
+            animation: spin 22s linear infinite;
+            z-index: 2;
+        }
+        .night-circle-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            animation: spin 22s linear infinite reverse;
+        }
+        .night-circle-inner .ic { font-size:2.2rem; }
+        .night-circle-inner .tx {
+            font-size: .62rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            line-height: 1.5;
+        }
+        @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+        /* ── FEATURES STRIP ── */
+        .features {
+            background: var(--dark-2);
+            border-top: var(--border-gold);
+            border-bottom: var(--border-gold);
+            padding: 36px 0;
+        }
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+        }
+        .feat-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 28px;
+            border-right: var(--border-gold);
+        }
+        .feat-item:last-child { border-right:none; }
+        .feat-ic { font-size:1.9rem; flex-shrink:0; }
+        .feat-title { font-size:.88rem; font-weight:600; margin-bottom:2px; }
+        .feat-desc  { font-size:.72rem; color:var(--gray); }
+
+        /* ── MENU SECTION ── */
+        .menu-sec {
+            padding: 96px 0;
+            background: var(--dark);
+        }
+        .menu-head {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .menu-head .sub { margin:0 auto; text-align:center; }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 48px;
+        }
+        .tab {
+            padding: 10px 22px;
+            border-radius: 100px;
+            font-family: var(--font-body);
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--tr);
+            border: 1px solid var(--dark-4);
+            background: var(--dark-3);
+            color: var(--gray-light);
+        }
+        .tab:hover, .tab.active {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .panel { display:none; animation: fadeUp .3s ease; }
+        .panel.active { display:block; }
+
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(10px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        .cat-title {
+            font-family: var(--font-head);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 24px;
+            padding-bottom: 10px;
+            border-bottom: var(--border-gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .mcard {
+            background: var(--dark-2);
+            border: var(--border-gold);
+            border-radius: 8px;
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            transition: var(--tr);
+        }
+        .mcard:hover {
+            background: var(--dark-3);
+            border-color: rgba(212,175,55,.6);
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+        .mcard-name  { font-size:.92rem; font-weight:500; margin-bottom:4px; }
+        .mcard-desc  { font-size:.72rem; color:var(--gray); line-height:1.5; }
+        .mcard-price {
+            font-family: var(--font-head);
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--gold);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .mcard.star .mcard-name::after {
+            content: ' ★';
+            color: var(--gold);
+            font-size: .65em;
+        }
+
+        .menu-note {
+            background: rgba(212,175,55,.06);
+            border: var(--border-gold);
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: .82rem;
+            color: var(--gray-light);
+            margin-top: 8px;
+        }
+        .menu-note strong { color:var(--gold); }
+
+        /* ── HOURS ── */
+        .hours-sec {
+            padding: 96px 0;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+        .hours-sec::before {
+            content:'';
+            position:absolute; inset:0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,.06) 0%, transparent 65%);
+            pointer-events:none;
+        }
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            position: relative; z-index:2;
+        }
+        .hours-intro .sub { margin-bottom:28px; }
+
+        .night-card {
+            background: linear-gradient(135deg, rgba(212,175,55,.1), rgba(212,175,55,.03));
+            border: 1px solid rgba(212,175,55,.4);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-top: 28px;
+        }
+        .night-card .ic { font-size:1.8rem; margin-bottom:10px; display:block; }
+        .night-card h4 {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .night-card p { font-size:.82rem; color:var(--gray-light); }
+
+        .day-row {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 16px;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255,255,255,.05);
+        }
+        .day-row:last-child { border-bottom:none; }
+        .day-name {
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--gray-light);
+        }
+        .day-name.today { color:var(--gold); }
+
+        .slots { display:flex; flex-direction:column; gap:5px; }
+        .slot { display:inline-flex; align-items:center; gap:8px; font-size:.82rem; }
+        .dot {
+            width:6px; height:6px;
+            border-radius:50%;
+            background:var(--gold);
+            flex-shrink:0;
+        }
+        .dot.purple { background:var(--purple); }
+        .night-tag {
+            font-size:.6rem;
+            font-weight:700;
+            letter-spacing:.1em;
+            text-transform:uppercase;
+            background:rgba(155,89,182,.2);
+            color:#C39BD3;
+            border:1px solid rgba(155,89,182,.3);
+            border-radius:100px;
+            padding:2px 7px;
+            margin-left:4px;
+        }
+
+        /* ── CONTACT ── */
+        .contact-sec {
+            padding: 80px 0;
+            background: var(--dark-2);
+            border-top: var(--border-gold);
+            border-bottom: var(--border-gold);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .contact-h2 {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 900;
+            margin-top: 8px;
+            line-height: 1.2;
+        }
+        .c-details { display:flex; flex-direction:column; gap:16px; margin-top:32px; }
+        .c-item { display:flex; align-items:center; gap:16px; }
+        .c-ic {
+            width:44px; height:44px;
+            border-radius:50%;
+            background: rgba(212,175,55,.1);
+            border: var(--border-gold);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.1rem;
+            flex-shrink:0;
+        }
+        .c-lbl {
+            font-size:.68rem;
+            font-weight:600;
+            letter-spacing:.12em;
+            text-transform:uppercase;
+            color:var(--gray);
+            margin-bottom:2px;
+        }
+        .c-val { font-size:.95rem; font-weight:500; }
+        .c-val a { color:var(--gold); transition:var(--tr); }
+        .c-val a:hover { color:var(--gold-light); }
+
+        .call-box {
+            background: linear-gradient(135deg, rgba(212,175,55,.1), rgba(212,175,55,.03));
+            border: 1px solid rgba(212,175,55,.4);
+            border-radius: 16px;
+            padding: 40px 36px;
+            text-align: center;
+        }
+        .call-box .tag { display:block; margin-bottom:8px; }
+        .phone-num {
+            display: block;
+            font-family: var(--font-head);
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 12px 0 20px;
+            letter-spacing: .04em;
+        }
+        .call-box p { font-size:.83rem; color:var(--gray-light); margin-bottom:28px; line-height:1.7; }
+        .btn-full { width:100%; justify-content:center; font-size:.95rem; padding:16px; }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--black);
+            padding: 60px 0 28px;
+        }
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 56px;
+            padding-bottom: 40px;
+            border-bottom: var(--border-gold);
+            margin-bottom: 28px;
+        }
+        .footer-brand p {
+            font-size: .82rem;
+            color: var(--gray);
+            margin-top: 14px;
+            max-width: 300px;
+            line-height: 1.8;
+        }
+        .halal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 4px;
+            padding: 6px 14px;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            margin-top: 18px;
+        }
+        .fcol h4 {
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+        .fcol ul { display:flex; flex-direction:column; gap:10px; }
+        .fcol ul a { font-size:.83rem; color:var(--gray); transition:var(--tr); }
+        .fcol ul a:hover { color:var(--white); }
+        .footer-bot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .72rem;
+            color: var(--gray);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:1024px) {
+            .feat-grid { grid-template-columns:repeat(2,1fr); }
+            .feat-item:nth-child(2) { border-right:none; }
+            .feat-item:nth-child(1),
+            .feat-item:nth-child(2) { border-bottom:var(--border-gold); }
+            .hours-grid, .contact-grid { grid-template-columns:1fr; gap:40px; }
+            .footer-main { grid-template-columns:1fr 1fr; }
+            .footer-brand { grid-column:1/-1; }
+            .night-circle { display:none; }
+        }
+
+        @media (max-width:768px) {
+            .nav-links, .nav > .btn { display:none; }
+            .hamburger { display:flex; }
+            .feat-grid { grid-template-columns:1fr; }
+            .feat-item { border-right:none; border-bottom:var(--border-gold); }
+            .feat-item:last-child { border-bottom:none; }
+            .footer-main { grid-template-columns:1fr; gap:28px; }
+            .footer-bot  { flex-direction:column; gap:6px; text-align:center; }
+            .tabs { gap:6px; }
+            .tab { padding:8px 14px; font-size:.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mob-menu" id="mobMenu">
+    <a href="#menu"      onclick="closeMob()">Notre Carte</a>
+    <a href="#horaires"  onclick="closeMob()">Horaires</a>
+    <a href="#contact"   onclick="closeMob()">Contact</a>
+    <a href="tel:0952878949" class="btn btn-gold" style="margin-top:8px">09 52 87 89 49</a>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header class="header" id="header">
+    <div class="container">
+        <div class="hinner">
+            <a href="#accueil" class="logo-wrap">
+                <span class="logo-main">O Belge</span>
+                <span class="logo-sub">Kebab Premium · Rouen</span>
+            </a>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="#menu">Notre Carte</a></li>
+                    <li><a href="#horaires">Horaires</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="tel:0952878949" class="btn btn-gold" style="padding:10px 20px;font-size:.78rem;">
+                    &#128222; Appeler
+                </a>
+                <div class="hamburger" id="burger" onclick="toggleMob()">
+                    <span></span><span></span><span></span>
+                </div>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="accueil">
+    <div class="hero-bg"></div>
+
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">&#11088; Street Food Premium &nbsp;·&nbsp; 100&nbsp;% Halal</div>
+
+            <h1 class="hero-title">
+                La street food
+                <span class="hl">qui ne dort pas.</span>
+            </h1>
+
+            <p class="hero-desc">
+                Kebabs généreux, burgers signature, tacos maison &mdash;
+                le tout préparé avec passion à Rouen.
+                Ouvert 7&nbsp;j/7, jusqu'au petit matin.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-gold">Voir la carte</a>
+                <a href="tel:0952878949" class="btn btn-outline">09&nbsp;52&nbsp;87&nbsp;89&nbsp;49</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-val">7j/7</span>
+                    <span class="stat-lbl">Ouvert toute la semaine</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-val">6h</span>
+                    <span class="stat-lbl">Fermeture les week-ends</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-val">100&nbsp;%</span>
+                    <span class="stat-lbl">Certifié Halal</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="night-circle">
+        <div class="night-circle-inner">
+            <span class="ic">&#127769;</span>
+            <span class="tx">Service<br>de Nuit<br>après 1h30</span>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FEATURES STRIP ══ -->
+<div class="features">
+    <div class="container">
+        <div class="feat-grid">
+            <div class="feat-item">
+                <div class="feat-ic">&#129361;</div>
+                <div>
+                    <div class="feat-title">Kebabs &amp; Spécialités</div>
+                    <div class="feat-desc">Viandes fraîches, recettes authentiques</div>
+                </div>
+            </div>
+            <div class="feat-item">
+                <div class="feat-ic">&#127769;</div>
+                <div>
+                    <div class="feat-title">Service de Nuit</div>
+                    <div class="feat-desc">Disponible après 1h30 du matin</div>
+                </div>
+            </div>
+            <div class="feat-item">
+                <div class="feat-ic">&#10003;</div>
+                <div>
+                    <div class="feat-title">100&nbsp;% Halal</div>
+                    <div class="feat-desc">Viandes sélectionnées et certifiées</div>
+                </div>
+            </div>
+            <div class="feat-item">
+                <div class="feat-ic">&#127839;</div>
+                <div>
+                    <div class="feat-title">Frites Maison</div>
+                    <div class="feat-desc">Préparées fraîches à la commande</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══ MENU ══ -->
+<section class="menu-sec" id="menu">
+    <div class="container">
+        <div class="menu-head">
+            <span class="tag">Notre Carte</span>
+            <h2 class="h-section">Une carte pour tous les appétits</h2>
+            <div class="divider c"></div>
+            <p class="sub">Des classiques revisités et des créations maison, du midi jusqu'au bout de la nuit.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('kebabs',this)">Kebabs &amp; Galettes</button>
+            <button class="tab" onclick="showTab('paninis',this)">Paninis</button>
+            <button class="tab" onclick="showTab('burgers',this)">Burgers</button>
+            <button class="tab" onclick="showTab('tacos',this)">Tacos</button>
+            <button class="tab" onclick="showTab('menus',this)">Menus &amp; Formules</button>
+            <button class="tab" onclick="showTab('extras',this)">Frites &amp; Accompagnements</button>
+        </div>
+
+        <!-- Kebabs & Galettes -->
+        <div class="panel active" id="panel-kebabs">
+            <h3 class="cat-title">Kebabs &amp; Galettes</h3>
+            <div class="menu-grid">
+                <div class="mcard">
+                    <div><div class="mcard-name">Kebab</div><div class="mcard-desc">Viande de veau/bœuf, salade, tomate, sauce</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Cheese Kebab</div><div class="mcard-desc">Kebab + fromage fondu</div></div>
+                    <div class="mcard-price">7&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Merguez</div><div class="mcard-desc">Merguez grillées, sauce harissa</div></div>
+                    <div class="mcard-price">4,80&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Chicken</div><div class="mcard-desc">Poulet grillé, crudités, sauce</div></div>
+                    <div class="mcard-price">5&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Cordon Bleu</div><div class="mcard-desc">Poulet cordon bleu, fromage fondu, sauce</div></div>
+                    <div class="mcard-price">6,30&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Américain</div><div class="mcard-desc">Steak haché, cheddar, salade, sauce américaine</div></div>
+                    <div class="mcard-price">7&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Kofta</div><div class="mcard-desc">Boulettes de viande épicées, crudités</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Oriental</div><div class="mcard-desc">Mélange de viandes, épices orientales</div></div>
+                    <div class="mcard-price">7&nbsp;€</div>
+                </div>
+                <div class="mcard star">
+                    <div><div class="mcard-name">Royal</div><div class="mcard-desc">Le kebab signature, généreux et savoureux</div></div>
+                    <div class="mcard-price">8&nbsp;€</div>
+                </div>
+                <div class="mcard star">
+                    <div><div class="mcard-name">4 Steaks</div><div class="mcard-desc">Quatre steaks hachés, fromage, garnitures</div></div>
+                    <div class="mcard-price">8,50&nbsp;€</div>
+                </div>
+                <div class="mcard star">
+                    <div><div class="mcard-name">Normand</div><div class="mcard-desc">Spécialité maison aux saveurs normandes</div></div>
+                    <div class="mcard-price">8,50&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Végétalien</div><div class="mcard-desc">Légumes grillés, sauce végétale fraîche</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+            </div>
+            <div class="menu-note">
+                <strong>Disponible aussi en galette</strong> — Tous nos kebabs sont proposés en version galette de blé au même tarif.
+            </div>
+        </div>
+
+        <!-- Paninis -->
+        <div class="panel" id="panel-paninis">
+            <h3 class="cat-title">Paninis</h3>
+            <div class="menu-grid">
+                <div class="mcard">
+                    <div><div class="mcard-name">Steak</div><div class="mcard-desc">Steak haché, fromage fondu, crudités</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Chicken</div><div class="mcard-desc">Poulet grillé, fromage, garnitures</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Kofta</div><div class="mcard-desc">Boulettes épicées, sauce maison</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Merguez</div><div class="mcard-desc">Merguez grillées, fromage, crudités</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Nutella</div><div class="mcard-desc">Panini sucré, garniture Nutella généreuse</div></div>
+                    <div class="mcard-price">5&nbsp;€</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Burgers -->
+        <div class="panel" id="panel-burgers">
+            <h3 class="cat-title">Burgers</h3>
+            <div class="menu-grid">
+                <div class="mcard">
+                    <div><div class="mcard-name">Classic</div><div class="mcard-desc">Steak, salade, tomate, sauce burger maison</div></div>
+                    <div class="mcard-price">3,50&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">D.Cheese</div><div class="mcard-desc">Double cheddar, steak, pickles</div></div>
+                    <div class="mcard-price">4,50&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">T.Cheesy</div><div class="mcard-desc">Triple fromage fondu, steak, garnitures</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+                <div class="mcard star">
+                    <div><div class="mcard-name">360 Burger</div><div class="mcard-desc">Le tour du monde des saveurs en un burger</div></div>
+                    <div class="mcard-price">8&nbsp;€</div>
+                </div>
+                <div class="mcard star">
+                    <div><div class="mcard-name">O Belge Burger</div><div class="mcard-desc">La création signature de la maison</div></div>
+                    <div class="mcard-price">8&nbsp;€</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tacos -->
+        <div class="panel" id="panel-tacos">
+            <h3 class="cat-title">Tacos</h3>
+            <div class="menu-grid">
+                <div class="mcard">
+                    <div><div class="mcard-name">1 Viande</div><div class="mcard-desc">Frites, fromage fondu, sauce au choix</div></div>
+                    <div class="mcard-price">5,50&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">2 Viandes</div><div class="mcard-desc">Frites, fromage fondu, 2 sauces au choix</div></div>
+                    <div class="mcard-price">7&nbsp;€</div>
+                </div>
+                <div class="mcard star">
+                    <div><div class="mcard-name">3 Viandes</div><div class="mcard-desc">Le tacos XL, frites, fromage, 3 sauces</div></div>
+                    <div class="mcard-price">8,50&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Végétarien</div><div class="mcard-desc">Légumes, frites, fromage, sauce végétale</div></div>
+                    <div class="mcard-price">6&nbsp;€</div>
+                </div>
+            </div>
+            <div class="menu-note">
+                <strong>Viandes disponibles :</strong> Kebab, Poulet, Merguez, Steak haché, Kofta &mdash; à combiner selon vos envies.
+            </div>
+        </div>
+
+        <!-- Menus & Formules -->
+        <div class="panel" id="panel-menus">
+            <h3 class="cat-title">Menus &amp; Formules</h3>
+            <div class="menu-grid">
+                <div class="mcard star">
+                    <div><div class="mcard-name">Menu Étudiant</div><div class="mcard-desc">Kebab + Frites maison + Boisson</div></div>
+                    <div class="mcard-price">7&nbsp;€</div>
+                </div>
+                <div class="mcard star">
+                    <div><div class="mcard-name">Menu Kids</div><div class="mcard-desc">Repas enfant complet, adapté aux petits appétits</div></div>
+                    <div class="mcard-price">7&nbsp;€</div>
+                </div>
+            </div>
+            <div class="menu-note">
+                <strong>Tex Mex, Assiettes du jour, Desserts &amp; Boissons</strong> également disponibles.
+                Demandez-nous la carte complète sur place ou par téléphone.
+            </div>
+        </div>
+
+        <!-- Frites & Extras -->
+        <div class="panel" id="panel-extras">
+            <h3 class="cat-title">Frites Maison</h3>
+            <div class="menu-grid">
+                <div class="mcard">
+                    <div><div class="mcard-name">Petite Frites</div><div class="mcard-desc">Portion individuelle, cuites à la commande</div></div>
+                    <div class="mcard-price">2,80&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Moyenne Frites</div><div class="mcard-desc">Portion généreuse, bien croustillantes</div></div>
+                    <div class="mcard-price">3,50&nbsp;€</div>
+                </div>
+                <div class="mcard">
+                    <div><div class="mcard-name">Grande Frites</div><div class="mcard-desc">Pour les grands appétits</div></div>
+                    <div class="mcard-price">4&nbsp;€</div>
+                </div>
+            </div>
+            <div class="menu-note">
+                <strong>Boissons, desserts et accompagnements</strong> disponibles sur place. Renseignez-vous par téléphone.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══ HOURS ══ -->
+<section class="hours-sec" id="horaires">
+    <div class="container">
+        <div class="hours-grid">
+
+            <!-- Left -->
+            <div class="hours-intro">
+                <span class="tag">Horaires d'ouverture</span>
+                <h2 class="h-section">Ouvert 7j/7,<br>matin, midi <span class="gold">&amp; nuit</span></h2>
+                <div class="divider"></div>
+                <p class="sub">
+                    Que vous ayez faim à midi ou à 5h du matin, O Belge est là.
+                    Service de nuit disponible après 1h30 les jeudi, vendredi et samedi.
+                </p>
+                <div class="night-card">
+                    <span class="ic">&#127961;</span>
+                    <h4>Service de Nuit</h4>
+                    <p>
+                        Jeudi, vendredi et samedi, nous restons ouverts jusqu'à
+                        <strong style="color:var(--gold)">6h du matin</strong>.
+                        Service assuré après 1h30 &mdash; pour les nuits qui se prolongent.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: table -->
+            <div>
+                <div class="day-row">
+                    <span class="day-name" data-day="Lundi">Lundi</span>
+                    <div class="slots">
+                        <span class="slot"><span class="dot"></span>11h00 – 18h00</span>
+                        <span class="slot"><span class="dot"></span>18h00 – 02h00</span>
+                    </div>
+                </div>
+                <div class="day-row">
+                    <span class="day-name" data-day="Mardi">Mardi</span>
+                    <div class="slots">
+                        <span class="slot"><span class="dot"></span>11h00 – 18h00</span>
+                        <span class="slot"><span class="dot"></span>18h00 – 02h00</span>
+                    </div>
+                </div>
+                <div class="day-row">
+                    <span class="day-name" data-day="Mercredi">Mercredi</span>
+                    <div class="slots">
+                        <span class="slot"><span class="dot"></span>11h00 – 18h00</span>
+                        <span class="slot"><span class="dot"></span>18h00 – 02h00</span>
+                    </div>
+                </div>
+                <div class="day-row">
+                    <span class="day-name" data-day="Jeudi">Jeudi</span>
+                    <div class="slots">
+                        <span class="slot"><span class="dot"></span>11h00 – 18h00</span>
+                        <span class="slot"><span class="dot purple"></span>18h00 – 06h00<span class="night-tag">nuit</span></span>
+                    </div>
+                </div>
+                <div class="day-row">
+                    <span class="day-name" data-day="Vendredi">Vendredi</span>
+                    <div class="slots">
+                        <span class="slot"><span class="dot"></span>11h00 – 18h00</span>
+                        <span class="slot"><span class="dot purple"></span>18h00 – 06h00<span class="night-tag">nuit</span></span>
+                    </div>
+                </div>
+                <div class="day-row">
+                    <span class="day-name" data-day="Samedi">Samedi</span>
+                    <div class="slots">
+                        <span class="slot"><span class="dot"></span>11h00 – 18h00</span>
+                        <span class="slot"><span class="dot purple"></span>18h00 – 06h00<span class="night-tag">nuit</span></span>
+                    </div>
+                </div>
+                <div class="day-row">
+                    <span class="day-name" data-day="Dimanche">Dimanche</span>
+                    <div class="slots">
+                        <span class="slot"><span class="dot"></span>11h00 – 15h00</span>
+                        <span class="slot"><span class="dot"></span>18h00 – 00h00</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact-sec" id="contact">
+    <div class="container">
+        <div class="contact-grid">
+
+            <div>
+                <span class="tag">Nous trouver</span>
+                <h2 class="contact-h2">
+                    Venez nous rendre<br>visite à <span class="gold">Rouen</span>
+                </h2>
+                <div class="divider"></div>
+                <div class="c-details">
+                    <div class="c-item">
+                        <div class="c-ic">&#128205;</div>
+                        <div>
+                            <div class="c-lbl">Ville</div>
+                            <div class="c-val">Rouen, Seine-Maritime (76)</div>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <div class="c-ic">&#128222;</div>
+                        <div>
+                            <div class="c-lbl">Téléphone</div>
+                            <div class="c-val"><a href="tel:0952878949">09&nbsp;52&nbsp;87&nbsp;89&nbsp;49</a></div>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <div class="c-ic">&#128336;</div>
+                        <div>
+                            <div class="c-lbl">Ouverture</div>
+                            <div class="c-val">7j/7 &mdash; Dès 11h00</div>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <div class="c-ic">&#10003;</div>
+                        <div>
+                            <div class="c-lbl">Certification</div>
+                            <div class="c-val">100&nbsp;% Halal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="call-box">
+                <span class="tag">Commander</span>
+                <span class="phone-num">09&nbsp;52&nbsp;87&nbsp;89&nbsp;49</span>
+                <p>
+                    Passez commande par téléphone ou venez directement sur place.
+                    Ouvert tous les jours dès 11h&nbsp;!
+                </p>
+                <a href="tel:0952878949" class="btn btn-gold btn-full">
+                    &#128222;&nbsp; Appeler maintenant
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="logo-wrap">
+                    <span class="logo-main">O Belge</span>
+                    <span class="logo-sub">Kebab Premium · Rouen</span>
+                </div>
+                <p>
+                    Street food premium au cœur de Rouen. Kebabs généreux, burgers signature,
+                    tacos maison &mdash; préparés avec des viandes 100&nbsp;% halal.
+                    Ouvert 7j/7, jusqu'au petit matin.
+                </p>
+                <div class="halal-badge">&#10003;&nbsp; Certifié Halal</div>
+            </div>
+
+            <div class="fcol">
+                <h4>Notre Carte</h4>
+                <ul>
+                    <li><a href="#menu" onclick="showTab('kebabs',null)">Kebabs &amp; Galettes</a></li>
+                    <li><a href="#menu" onclick="showTab('paninis',null)">Paninis</a></li>
+                    <li><a href="#menu" onclick="showTab('burgers',null)">Burgers</a></li>
+                    <li><a href="#menu" onclick="showTab('tacos',null)">Tacos</a></li>
+                    <li><a href="#menu" onclick="showTab('menus',null)">Menus &amp; Formules</a></li>
+                </ul>
+            </div>
+
+            <div class="fcol">
+                <h4>Infos Pratiques</h4>
+                <ul>
+                    <li><a href="#horaires">Horaires</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="tel:0952878949">09&nbsp;52&nbsp;87&nbsp;89&nbsp;49</a></li>
+                    <li><a href="#accueil">Rouen, 76</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bot">
+            <span>&copy; 2024 O Belge &mdash; Tous droits réservés</span>
+            <span>Rouen, Seine-Maritime &nbsp;·&nbsp; 100&nbsp;% Halal</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Sticky header
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    function toggleMob() {
+        document.getElementById('mobMenu').classList.toggle('open');
+        document.getElementById('burger').classList.toggle('open');
+    }
+    function closeMob() {
+        document.getElementById('mobMenu').classList.remove('open');
+        document.getElementById('burger').classList.remove('open');
+    }
+
+    // Menu tabs
+    function showTab(id, btn) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.getElementById('panel-' + id).classList.add('active');
+        if (btn) btn.classList.add('active');
+        else {
+            document.querySelectorAll('.tab').forEach(b => {
+                if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+                    b.classList.add('active');
+                }
+            });
+        }
+    }
+
+    // Highlight today in hours
+    const jours = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+    const today = jours[new Date().getDay()];
+    document.querySelectorAll('.day-name').forEach(el => {
+        if (el.dataset.day === today) el.classList.add('today');
+    });
+</script>
+
+</body>
+</html>
